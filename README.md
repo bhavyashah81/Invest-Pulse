@@ -9,13 +9,23 @@ A Streamlit dashboard for exploring one company at a time. Select a ticker and c
 Use Python 3.12 from the repository root.
 
 ```sh
+git clone https://github.com/bhavyashah81/Invest-Pulse.git
+cd Invest-Pulse
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m streamlit run main_.py
 ```
 
-On Windows, use `.venv\Scripts\Activate.ps1` in PowerShell to activate the environment.
+On Windows, run the clone and `cd` commands above, then use PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run main_.py
+```
+
+Open http://localhost:8501 if the browser does not open automatically.
 
 ## Example Use Case
 

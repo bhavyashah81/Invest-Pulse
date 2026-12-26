@@ -1,0 +1,3 @@
+-r requirements.txt
+praw>=7.7,<8
+tweepy>=4.14,<5

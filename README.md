@@ -1,65 +1,30 @@
 # Invest Pulse
 
-A financial analytics platform that consolidates stock market data, social sentiment analysis, and risk assessment tools.
+A Streamlit dashboard for exploring one company at a time. Select a ticker and compare adjusted closing prices over different periods, inspect company metrics, or estimate how many whole shares fit a sample budget.
 
-## Features
+![Invest Pulse price history with illustrative data](docs/preview.png)
 
-**Real-Time Stock Analysis**: Track comprehensive stock metrics including current price, 52-week highs/lows, target prices, dividend rates, and sector information with live Yahoo Finance integration
+## Run the dashboard
 
-**Interactive Price Visualization**: Visualize historical price trends with dynamic line charts showing adjusted closing prices from 2016 to present
+Use Python 3.12 from the repository root.
 
-**Social Sentiment Integration**: Stay informed with real-time social media discussions through integrated Twitter feeds and Reddit community insights for specific stock tickers
-
-**Risk Assessment Calculator**: Evaluate investment risk using beta coefficients and calculate potential share quantities based on investment amounts
-
-**Comprehensive Stock Selection**: Access to extensive ticker database covering U.S. and Canadian markets with over 7,000+ available securities
-
-**Multi-Source News Aggregation**: Get the latest market discussions from Twitter hashtags, Reddit subreddit threads, and Yahoo Finance news feeds
-
-## Technologies and Languages Used
-
-**Languages**: Python  
-**Framework**: Streamlit  
-**Libraries**: yfinance, pandas, matplotlib, tweepy, praw (Reddit API), PIL, requests  
-**APIs**: Yahoo Finance API, Twitter API, Reddit API  
-**Data Visualization**: Matplotlib, Streamlit native charts
-
-## How to Run the Project
-
-### 1. Install Dependencies
-```bash
-python3 -m pip install streamlit yfinance pandas tweepy praw matplotlib pillow requests
+```sh
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run main_.py
 ```
 
-### 3. Run the Application
-```bash
-python3 -m streamlit run main_.py
-```
+On Windows, use `.venv\Scripts\Activate.ps1` in PowerShell to activate the environment.
 
-This will:
-- Launch the dashboard
-- Load the comprehensive ticker database (7,000+ tickers)
-- Enable real-time stock price tracking and analysis
-- Fetch social media discussions for selected tickers (requires API setup)
-- Display interactive charts with historical price data
-- Provide risk assessment tools and investment calculators
+Choose a ticker, switch the chart from one month to one year, then open **Position size**. With a sample price of 33.33 and a budget of 100, the calculation gives three whole shares and 0.01 left before fees.
 
-## Dependencies
+## Data and optional integrations
 
-Required packages:
-- streamlit >= 1.28.0
-- yfinance >= 0.2.18
-- pandas >= 2.0.0
-- tweepy >= 4.14.0
-- praw >= 7.7.0
-- matplotlib >= 3.7.0
-- pillow >= 10.0.0
-- requests >= 2.31.0
+Market data and headlines come from Yahoo Finance through yfinance. Responses are cached for 15 minutes. Missing fields display a dash. Some tickers in the bundled list may no longer trade.
 
-**Note**: Twitter and Reddit API features require valid API credentials. The stock analysis and visualization features will work without API setup.
+For optional Reddit or X search, install `requirements-social.txt` and set `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`, or `X_BEARER_TOKEN`, in your local environment. These controls only appear when configured. The app requests social posts when you click the corresponding button.
 
-![image](https://github.com/user-attachments/assets/7dcd083e-a0f2-4762-b19d-683803c77308)
-![image](https://github.com/user-attachments/assets/185aea2f-44d3-4f4f-9070-af4a1b47eb96)
+## Tests
 
-
-
+Run `python -m unittest -v`. The Streamlit test uses fixture prices so the suite runs without provider credentials. It also checks rounding, missing prices and both headline formats.
